@@ -1,0 +1,102 @@
+==============================================================================
+OFFICIAL NIST SP 800-90B ENTROPY ASSESSMENT REPORT (v2.6)
+Tool: usnistgov/SP800-90B_EntropyAssessment (ea_non_iid & ea_restart -n)
+Source Device: Qualcomm Snapdragon 8 Gen 2 (ARM64 big.LITTLE, 19.20 MHz)
+==============================================================================
+
+>>> [1] ea_non_iid -i -a -v mesi_srcB_priv_1M.bin 8
+Opening file: 'mesi_srcB_priv_1M.bin' (SHA-256 hash 7a59942453782767cee03fbc7e2ac004a0d98000e20c69f434f9a79dbd28d2c4)
+Loaded 1000000 samples of 60 distinct 8-bit-wide symbols
+Number of Binary Symbols: 8000000
+  Most Common Value Estimate (bit string) = 0.222906 / 1 bit(s)
+  Most Common Value Estimate              = 0.515194 / 8 bit(s)
+  Collision Test Estimate (bit string)    = 0.248889 / 1 bit(s)
+  Markov Test Estimate (bit string)       = 0.227575 / 1 bit(s)
+  Compression Test Estimate (bit string)  = 0.097435 / 1 bit(s)
+  T-Tuple Test Estimate (bit string)      = 0.017395 / 1 bit(s)  [t=1007]
+  T-Tuple Test Estimate                   = 0.116087 / 8 bit(s)  [t=125]
+  LRS Test Estimate (bit string)          = 0.021182 / 1 bit(s)  [u=1008, v=1847]
+  LRS Test Estimate                       = 0.155412 / 8 bit(s)  [u=126, v=230]
+  MultiMCW Prediction Test (bit string)   = 0.222906 / 1 bit(s)
+  MultiMCW Prediction Test                = 0.484863 / 8 bit(s)
+  Lag Prediction Test (bit string)        = 0.012275 / 1 bit(s)  [r=1848]
+  Lag Prediction Test                     = 0.098006 / 8 bit(s)  [r=231]
+  MultiMMC Prediction Test (bit string)   = 0.057152 / 1 bit(s)
+  MultiMMC Prediction Test                = 0.160851 / 8 bit(s)  [r=145]
+  LZ78Y Prediction Test (bit string)      = 0.222906 / 1 bit(s)
+  LZ78Y Prediction Test                   = 0.466258 / 8 bit(s)  [r=53]
+H_original: 0.098006
+H_bitstring: 0.012275
+min(H_original, 8 X H_bitstring): 0.098006
+
+>>> [2] ea_non_iid -i -a -v mesi_srcB_shared_1M.bin 8
+Opening file: 'mesi_srcB_shared_1M.bin' (SHA-256 hash 7862d88ed92e493769b7185d77b4ef0bf540c34aaad3e2df724a0301baa2b02c)
+Loaded 1000000 samples of 61 distinct 8-bit-wide symbols
+Number of Binary Symbols: 8000000
+  Most Common Value Estimate (bit string) = 0.287824 / 1 bit(s)
+  Most Common Value Estimate              = 0.864744 / 8 bit(s)
+  Collision Test Estimate (bit string)    = 0.331832 / 1 bit(s)
+  Markov Test Estimate (bit string)       = 0.344928 / 1 bit(s)
+  Compression Test Estimate (bit string)  = 0.081978 / 1 bit(s)
+  T-Tuple Test Estimate (bit string)      = 0.006097 / 1 bit(s)  [t=2879]
+  T-Tuple Test Estimate                   = 0.040598 / 8 bit(s)  [t=359]
+  LRS Test Estimate (bit string)          = 0.011246 / 1 bit(s)  [u=2880, v=3143]
+  LRS Test Estimate                       = 0.081682 / 8 bit(s)  [u=360, v=392]
+  MultiMCW Prediction Test (bit string)   = 0.287824 / 1 bit(s)
+  MultiMCW Prediction Test                = 0.055426 / 8 bit(s)  [r=394]
+  Lag Prediction Test (bit string)        = 0.006974 / 1 bit(s)  [r=3136]
+  Lag Prediction Test                     = 0.055729 / 8 bit(s)  [r=392]
+  MultiMMC Prediction Test (bit string)   = 0.006974 / 1 bit(s)  [r=3136]
+  MultiMMC Prediction Test                = 0.055881 / 8 bit(s)  [r=391]
+  LZ78Y Prediction Test (bit string)      = 0.287824 / 1 bit(s)
+  LZ78Y Prediction Test                   = 0.143920 / 8 bit(s)  [r=161]
+H_original: 0.040598
+H_bitstring: 0.006097
+min(H_original, 8 X H_bitstring): 0.040598
+
+>>> [3] ea_non_iid -i -a -v mesi_srcC7_shared_1M.bin 8
+Opening file: 'mesi_srcC7_shared_1M.bin' (SHA-256 hash e0a0fcad11acc02d766d27bedbe7717db84a1ead90b03fa49fe1d8ae10e52a5f)
+Loaded 1000000 samples of 256 distinct 8-bit-wide symbols
+Number of Binary Symbols: 8000000
+  Most Common Value Estimate (bit string) = 0.989791 / 1 bit(s)
+  Most Common Value Estimate              = 7.680336 / 8 bit(s)
+  Collision Test Estimate (bit string)    = 0.956099 / 1 bit(s)
+  Markov Test Estimate (bit string)       = 0.991590 / 1 bit(s)
+  Compression Test Estimate (bit string)  = 0.887592 / 1 bit(s)
+  T-Tuple Test Estimate (bit string)      = 0.931491 / 1 bit(s)  [t=19]
+  T-Tuple Test Estimate                   = 7.680336 / 8 bit(s)  [t=1]
+  LRS Test Estimate (bit string)          = 0.976225 / 1 bit(s)  [u=20, v=45]
+  LRS Test Estimate                       = 7.522373 / 8 bit(s)  [u=2, v=5]
+  MultiMCW Prediction Test (bit string)   = 0.994936 / 1 bit(s)
+  MultiMCW Prediction Test                = 7.755124 / 8 bit(s)
+  Lag Prediction Test (bit string)        = 0.995666 / 1 bit(s)
+  Lag Prediction Test                     = 7.867176 / 8 bit(s)
+  MultiMMC Prediction Test (bit string)   = 0.989895 / 1 bit(s)
+  MultiMMC Prediction Test                = 7.929677 / 8 bit(s)
+  LZ78Y Prediction Test (bit string)      = 0.989866 / 1 bit(s)
+  LZ78Y Prediction Test                   = 7.929656 / 8 bit(s)
+H_original: 7.522373
+H_bitstring: 0.887592
+min(H_original, 8 X H_bitstring): 7.100738
+
+>>> [4] ea_restart -n -v mesi_srcB_restart_1M.bin 8 0.040598
+Opening file: 'mesi_srcB_restart_1M.bin' (SHA-256 hash 4dcb685bb0077fec90200a0634355a95239412a96b509e4beb9604321cb380d4)
+Loaded 1000000 samples made up of 81 distinct 8-bit-wide symbols.
+H_I: 0.040598 | ALPHA: 5.025155e-06 | X_cutoff: 992 | X_max: 807
+Restart Sanity Check Passed...
+  Most Common Value Estimate (Rows) = 1.191193 | (Cols) = 1.191193
+  T-Tuple Test Estimate (Rows)      = 0.116395 | (Cols) = 1.191193
+  LRS Test Estimate (Rows)          = 0.183249 | (Cols) = 1.075613
+  MultiMCW Prediction Test (Rows)   = 0.791377 | (Cols) = 1.190934
+  Lag Prediction Test (Rows)        = 0.118681 | (Cols) = 1.713408
+  MultiMMC Prediction Test (Rows)   = 0.120004 | (Cols) = 1.191477
+  LZ78Y Prediction Test (Rows)      = 0.294266 | (Cols) = 1.191541
+H_r: 0.116395 | H_c: 1.075613 | H_I: 0.040598
+Validation Test Passed...
+min(H_r, H_c, H_I): 0.040598
+
+>>> [5] ea_restart -n -v mesi_srcC7_restart_1M.bin 8 7.100738
+Opening file: 'mesi_srcC7_restart_1M.bin' (SHA-256 hash 8342e6314740e7aae7a0f7b7e22e2659daa1cb7993353ada664b80b2982b33c9)
+Loaded 1000000 samples made up of 256 distinct 8-bit-wide symbols.
+H_I: 7.100738 | ALPHA: 5.025155e-06 | X_cutoff: 26 | X_max: 608
+*** Restart Sanity Check Failed ***
