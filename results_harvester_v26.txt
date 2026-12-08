@@ -1,0 +1,35 @@
+============================================================================
+ MESI ENTROPY HARVESTER — NIST SP 800-90B AUDIT SUITE (v2.6)
+ Timestamp: 2026-12-07 18:29:35 | HW threads: 8
+============================================================================
+ SHA-256 FIPS 180-4 NIST Self-Test : PASS (4/4 vectors)
+ ARM cntfrq_el0                    : 19200000 Hz (19.20 MHz, 52.08 ns/tick)
+ Health Gate calibration (H=1.0)   : RCT_cutoff=21, APT_cutoff=311/512
+
+[1] CAUSAL CONTROL: PRIVATE 64B LINES (8 threads, NO false sharing, 114.7 ms)
+  Priv B  (cntvct delta)         | uniq= 60 | H_sh=1.186 | MCV=0.515 | Cond1=0.515 | RCT=0 APT=91306
+  Priv C7 (all-7 private)        | uniq=256 | H_sh=7.969 | MCV=7.041 | Cond1=6.052 | RCT=2646 APT=829
+
+[2] ACTIVE MESI: SHARED 64B LINE (1,000,000 sequential samples, 227.1 ms)
+  Shared B  (cntvct delta)       | uniq= 61 | H_sh=1.264 | MCV=0.865 | Cond1=0.741 | RCT=37623 APT=56983
+  Shared C1 (slot[1] race)       | uniq=175 | H_sh=5.221 | MCV=3.120 | Cond1=2.492 | RCT=3607 APT=701
+  Shared C7 (all-7 XOR race)     | uniq=256 | H_sh=7.998 | MCV=7.680 | Cond1=7.105 | RCT=0 APT=0
+  [Health Negative Control H=1.0] 2000x 0x01 -> RCT=1980 APT=760 [PASS]
+
+[3] PER-CORE AFFINITY PROBE (Shared B and C7 separately, 200000 samples/core)
+  Core 0 (pinned)  47.4 ms | B: MCV=0.948 RCT=699 | C7: MCV=7.694 RCT=0
+  Core 4 (pinned)  54.2 ms | B: MCV=1.003 RCT=31 | C7: MCV=4.096 RCT=0
+  Core 7 (pinned)  25.2 ms | B: MCV=1.159 RCT=0 | C7: MCV=0.997 RCT=66
+
+[4] MODE 1 SEEDER (1024 pairs B || C7 = 2048B -> FIPS 180-4 SHA-256 -> 256-bit seed)
+  Warm-pool latency (31 reps) : Med=143.0 us | 97%CI=[140.5, 145.0] | IQR=6.1 us
+  Cold-start latency (31 reps): Med=16040.8 us | 97%CI=[15967.5, 16064.2] | IQR=4291.6 us
+  Warm health-gate rejects    : B_rej=6, C7_rej=24 / 1550 windows (chk=69)
+
+[5] SYNCHRONIZED 1000x1000 RESTART MATRICES (8182.9 ms)
+  Restart B  : full MCV=1.191 | col0 MCV=1.076 | col500 MCV=1.070
+  Restart C7 : full MCV=0.957 | col0 MCV=2.771 | col500 MCV=0.840
+  Files saved: mesi_srcB_priv_1M.bin, mesi_srcB_shared_1M.bin,
+               mesi_srcC7_shared_1M.bin, mesi_srcB_restart_1M.bin, mesi_srcC7_restart_1M.bin
+============================================================================
+ Saved logs to: results_harvester_v26.txt and results_v26.txt
