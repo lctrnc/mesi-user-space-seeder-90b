@@ -1,0 +1,28 @@
+==============================================================================
+ NIST SP 800-90B-STYLE ON-DEVICE AUDIT (PYDROID / NUMPY — v2.6)
+==============================================================================
+
+[1] SEQUENTIAL 1M ESTIMATORS (bits / 8-bit sample)
+Source                     |  H_sh |  MCV  | Mark1 | t-Tup |  LRS  |  Lag  | H_MIN | zlib
+-----------------------------------------------------------------------------------------
+Priv B  (control, no MESI) | 1.186 | 0.515 | 0.515 | 0.471 | 0.636 | 0.489 | 0.471 | 0.070
+Shared B  (active MESI)    | 1.264 | 0.865 | 0.741 | 0.434 | 0.684 | 0.592 | 0.434 | 0.091
+Shared C7 (all-7 XOR race) | 7.998 | 7.680 | 7.105 | 8.000 | 8.000 | 7.828 | 7.105 | 1.000
+
+[2] PER-1024-SAMPLE WINDOW MCV DISTRIBUTION (bits/sample, 976 windows)
+  Priv B  (control, no MESI): min=0.227 | p05=0.256 | median=0.416
+  Shared B  (active MESI)   : min=0.072 | p05=0.159 | median=0.719
+  Shared C7 (all-7 XOR race): min=2.669 | p05=6.300 | median=6.541
+
+[3] JOINT DEPENDENCY AUDIT: B vs C7 (Shannon & Mutual Information)
+  H(B) = 1.2641 | H(C7) = 7.9982 | H(B, C7) = 9.2575 bits/pair
+  Mutual Information I(B; C7) = 0.0047 bits  (0.37% of min(H(B),H(C7)))
+  Conditional H(C7 | B)       = 7.9934 bits  | Joint MCV(B,C7) = 8.6490 bits/pair
+
+[4] NIST SP 800-90B §3.1.4 RESTART SANITY CHECK (1000 rows x 1000 cols)
+  Restart B  (1000x1000): H_I=0.434 | X_row=807 X_col=492 (cutoff=802) | full_MCV=1.191 | col0=1.076 col500=1.070 [WARN/FAIL]
+  Restart C7 (1000x1000): H_I=7.105 | X_row=608 X_col=572 (cutoff=20) | full_MCV=0.957 | col0=2.771 col500=0.840 [WARN/FAIL]
+  Restart D7 (1000x1000): H_I=2.535 | X_row=894 X_col=322 (cutoff=226) | full_MCV=2.535 | col0=1.474 col500=2.349 [WARN/FAIL]
+
+Elapsed: 0.82 s
+==============================================================================
