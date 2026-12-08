@@ -1,0 +1,108 @@
+============================================================================
+ MESI ENTROPY HARVESTER — NIST SP 800-90B AUDIT SUITE (v2.6)
+ Timestamp: 2026-12-07 18:29:35 | HW threads: 8
+============================================================================
+ SHA-256 FIPS 180-4 NIST Self-Test : PASS (4/4 vectors)
+ ARM cntfrq_el0                    : 19200000 Hz (19.20 MHz, 52.08 ns/tick)
+ Health Gate calibration (H=1.0)   : RCT_cutoff=21, APT_cutoff=311/512
+
+[1] CAUSAL CONTROL: PRIVATE 64B LINES (8 threads, NO false sharing, 114.7 ms)
+  Priv B  (cntvct delta)         | uniq= 60 | H_sh=1.186 | MCV=0.515 | Cond1=0.515 | RCT=0 APT=91306
+  Priv C7 (all-7 private)        | uniq=256 | H_sh=7.969 | MCV=7.041 | Cond1=6.052 | RCT=2646 APT=829
+
+[2] ACTIVE MESI: SHARED 64B LINE (1,000,000 sequential samples, 227.1 ms)
+  Shared B  (cntvct delta)       | uniq= 61 | H_sh=1.264 | MCV=0.865 | Cond1=0.741 | RCT=37623 APT=56983
+  Shared C1 (slot[1] race)       | uniq=175 | H_sh=5.221 | MCV=3.120 | Cond1=2.492 | RCT=3607 APT=701
+  Shared C7 (all-7 XOR race)     | uniq=256 | H_sh=7.998 | MCV=7.680 | Cond1=7.105 | RCT=0 APT=0
+  [Health Negative Control H=1.0] 2000x 0x01 -> RCT=1980 APT=760 [PASS]
+
+[3] PER-CORE AFFINITY PROBE (Shared B and C7 separately, 200000 samples/core)
+  Core 0 (pinned)  47.4 ms | B: MCV=0.948 RCT=699 | C7: MCV=7.694 RCT=0
+  Core 4 (pinned)  54.2 ms | B: MCV=1.003 RCT=31 | C7: MCV=4.096 RCT=0
+  Core 7 (pinned)  25.2 ms | B: MCV=1.159 RCT=0 | C7: MCV=0.997 RCT=66
+
+[4] MODE 1 SEEDER (1024 pairs B || C7 = 2048B -> FIPS 180-4 SHA-256 -> 256-bit seed)
+  Warm-pool latency (31 reps) : Med=143.0 us | 97%CI=[140.5, 145.0] | IQR=6.1 us
+  Cold-start latency (31 reps): Med=16040.8 us | 97%CI=[15967.5, 16064.2] | IQR=4291.6 us
+  Warm health-gate rejects    : B_rej=6, C7_rej=24 / 1550 windows (chk=69)
+
+[5] SYNCHRONIZED 1000x1000 RESTART MATRICES (8182.9 ms)
+  Restart B  : full MCV=1.191 | col0 MCV=1.076 | col500 MCV=1.070
+  Restart C7 : full MCV=0.957 | col0 MCV=2.771 | col500 MCV=0.840
+  Files saved: mesi_srcB_priv_1M.bin, mesi_srcB_shared_1M.bin,
+               mesi_srcC7_shared_1M.bin, mesi_srcB_restart_1M.bin, mesi_srcC7_restart_1M.bin
+============================================================================
+ Saved logs to: results_harvester_v26.txt and results_v26.txt
+
+====================================================================================================
+ MESI / PRNG RIGOROUS BENCHMARK SUITE (v2.6 — Per-Cluster + 97.1% CI + Min/Max)
+ Timestamp: 2026-12-07 18:31:39 | HW threads: 8
+====================================================================================================
+
+--- 1-THREAD PINNED CORE 0 (LITTLE / A510) (31 interleaved reps, 15 MB/rep) ---
+Engine              | Median  |   97.1% CI (Med)   |   IQR  | [Min, Max]         | vs MT | vs Xo
+--------------------|---------|--------------------|--------|--------------------|-------|------
+Pirolo v2.3 (MESI)  |   633.0 | [  625.7,   641.5] |   21.7 | [  571.3,   656.1] | 1.49x | 0.23x
+xoshiro256++        |  2757.7 | [ 2670.9,  2809.5] |  149.9 | [ 2378.8,  2849.0] | 6.48x | 1.00x
+SplitMix64          |  1879.7 | [ 1826.5,  1905.8] |  125.6 | [  672.4,  1980.4] | 4.42x | 0.68x
+PCG64 (128-bit)     |   642.4 | [  636.5,   655.8] |   25.6 | [  608.1,   676.0] | 1.51x | 0.23x
+std::mt19937_64     |   425.7 | [  419.0,   428.7] |   13.9 | [  395.4,   439.5] | 1.00x | 0.15x
+
+--- 1-THREAD PINNED CORE 4 (Mid / A715) (31 interleaved reps, 15 MB/rep) ---
+Engine              | Median  |   97.1% CI (Med)   |   IQR  | [Min, Max]         | vs MT | vs Xo
+--------------------|---------|--------------------|--------|--------------------|-------|------
+Pirolo v2.3 (MESI)  |  2330.8 | [ 2259.3,  2378.5] |  189.5 | [ 2163.0,  2829.4] | 1.05x | 0.39x
+xoshiro256++        |  5966.2 | [ 5895.8,  5987.1] |  110.1 | [ 5077.5,  6042.3] | 2.69x | 1.00x
+SplitMix64          |  9908.3 | [ 9856.0,  9954.4] |  127.4 | [ 8245.7, 10086.0] | 4.46x | 1.66x
+PCG64 (128-bit)     |  4180.5 | [ 4170.6,  4188.6] |   34.0 | [ 3464.7,  4220.0] | 1.88x | 0.70x
+std::mt19937_64     |  2219.1 | [ 2214.8,  2224.4] |   14.6 | [ 1628.3,  2236.6] | 1.00x | 0.37x
+
+--- 1-THREAD PINNED CORE 7 (Prime / Cortex-X3) (31 interleaved reps, 15 MB/rep) ---
+Engine              | Median  |   97.1% CI (Med)   |   IQR  | [Min, Max]         | vs MT | vs Xo
+--------------------|---------|--------------------|--------|--------------------|-------|------
+Pirolo v2.3 (MESI)  |  2241.6 | [ 2195.0,  2282.3] |  204.1 | [ 1807.9,  3001.0] | 1.02x | 0.38x
+xoshiro256++        |  5933.8 | [ 5832.9,  5970.8] |  231.6 | [ 3164.1,  6037.7] | 2.69x | 1.00x
+SplitMix64          |  9647.3 | [ 9566.6,  9843.7] |  394.3 | [ 6304.6, 10164.8] | 4.38x | 1.63x
+PCG64 (128-bit)     |  4127.7 | [ 4105.6,  4157.4] |  130.0 | [ 1887.4,  4215.7] | 1.87x | 0.70x
+std::mt19937_64     |  2204.2 | [ 2186.5,  2215.2] |   80.4 | [ 1068.4,  2229.5] | 1.00x | 0.37x
+
+--- 8-THREAD AGGREGATE (All Cores) (31 interleaved reps, 122 MB/rep) ---
+Engine              | Median  |   97.1% CI (Med)   |   IQR  | [Min, Max]         | vs MT | vs Xo
+--------------------|---------|--------------------|--------|--------------------|-------|------
+Pirolo v2.3 (MESI)  |  8337.0 | [ 7552.7, 10370.9] | 3566.6 | [ 6799.7, 11951.6] | 0.96x | 0.39x
+xoshiro256++        | 21208.9 | [17969.3, 22120.2] | 5525.5 | [14446.2, 23539.0] | 2.43x | 1.00x
+SplitMix64          | 21605.4 | [18846.2, 23120.5] | 4668.3 | [13942.6, 26181.3] | 2.48x | 1.02x
+PCG64 (128-bit)     | 14183.8 | [12181.6, 14637.3] | 3669.8 | [ 8453.6, 16325.6] | 1.63x | 0.67x
+std::mt19937_64     |  8728.3 | [ 8595.7,  8891.4] |  723.5 | [ 6573.2,  9436.7] | 1.00x | 0.41x
+====================================================================================================
+ Saved logs to: results_prng_v26.txt and results_v26.txt
+
+
+==============================================================================
+ NIST SP 800-90B-STYLE ON-DEVICE AUDIT (PYDROID / NUMPY — v2.6)
+==============================================================================
+
+[1] SEQUENTIAL 1M ESTIMATORS (bits / 8-bit sample)
+Source                     |  H_sh |  MCV  | Mark1 | t-Tup |  LRS  |  Lag  | H_MIN | zlib
+-----------------------------------------------------------------------------------------
+Priv B  (control, no MESI) | 1.186 | 0.515 | 0.515 | 0.471 | 0.636 | 0.489 | 0.471 | 0.070
+Shared B  (active MESI)    | 1.264 | 0.865 | 0.741 | 0.434 | 0.684 | 0.592 | 0.434 | 0.091
+Shared C7 (all-7 XOR race) | 7.998 | 7.680 | 7.105 | 8.000 | 8.000 | 7.828 | 7.105 | 1.000
+
+[2] PER-1024-SAMPLE WINDOW MCV DISTRIBUTION (bits/sample, 976 windows)
+  Priv B  (control, no MESI): min=0.227 | p05=0.256 | median=0.416
+  Shared B  (active MESI)   : min=0.072 | p05=0.159 | median=0.719
+  Shared C7 (all-7 XOR race): min=2.669 | p05=6.300 | median=6.541
+
+[3] JOINT DEPENDENCY AUDIT: B vs C7 (Shannon & Mutual Information)
+  H(B) = 1.2641 | H(C7) = 7.9982 | H(B, C7) = 9.2575 bits/pair
+  Mutual Information I(B; C7) = 0.0047 bits  (0.37% of min(H(B),H(C7)))
+  Conditional H(C7 | B)       = 7.9934 bits  | Joint MCV(B,C7) = 8.6490 bits/pair
+
+[4] NIST SP 800-90B §3.1.4 RESTART SANITY CHECK (1000 rows x 1000 cols)
+  Restart B  (1000x1000): H_I=0.434 | X_row=807 X_col=492 (cutoff=802) | full_MCV=1.191 | col0=1.076 col500=1.070 [WARN/FAIL]
+  Restart C7 (1000x1000): H_I=7.105 | X_row=608 X_col=572 (cutoff=20) | full_MCV=0.957 | col0=2.771 col500=0.840 [WARN/FAIL]
+  Restart D7 (1000x1000): H_I=2.535 | X_row=894 X_col=322 (cutoff=226) | full_MCV=2.535 | col0=1.474 col500=2.349 [WARN/FAIL]
+
+Elapsed: 0.82 s
+==============================================================================
